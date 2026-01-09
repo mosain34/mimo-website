@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MIMO Token</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div class="logo">MIMO</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#contract">Contract</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://t.me/mimu_token" target="_blank">Telegram</a>
+    </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="fire-layer"></div>
+
+    <div class="hero-content">
+        <h1>MIMO TOKEN</h1>
+        <p>The Future of Meme Power</p>
+
+        <div class="hero-buttons">
+            <a href="https://t.me/mimu_token" target="_blank">Telegram Group</a>
+            <a href="https://t.me/mimu_token" target="_blank">Telegram Channel</a>
+            <a href="https://x.com/mimo_token/" target="_blank">X (Twitter)</a>
+            <a href="https://discord.gg/X8kdCQaU" target="_blank">Discord</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTRACT ================= -->
+<section class="contract" id="contract">
+    <h2>Contract Address</h2>
+    <p>0xF0dB895CDC054b91CF8F35AF5Af0fBE6529907A8</p>
+</section>
+
+<!-- ================= TOKENOMICS ================= -->
+<section class="tokenomics" id="tokenomics">
+    <h2>Tokenomics</h2>
+
+    <div class="token-grid">
+        <div class="token-card">
+            <h3>Total Supply</h3>
+            <p class="counter" data-target="10000000000">0</p>
+        </div>
+
+        <div class="token-card">
+            <h3>Network</h3>
+            <p>BNB Smart Chain</p>
+        </div>
+
+        <div class="token-card">
+            <h3>Contract</h3>
+            <p>0xF0dB895CDC054b91CF8F35AF5Af0fBE6529907A8</p>
+        </div>
+
+        <div class="token-card">
+            <h3>Utility</h3>
+            <p>Meme • Community • Future Use</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="roadmap" id="roadmap">
+    <h2>Roadmap</h2>
+
+    <div class="roadmap-container">
+        <div class="roadmap-card">
+            <span>Phase 1</span>
+            <h3>Launch</h3>
+            <p>✔ Website<br>✔ Token Creation<br>✔ Community</p>
+        </div>
+
+        <div class="roadmap-card">
+            <span>Phase 2</span>
+            <h3>Growth</h3>
+            <p>✔ Marketing<br>✔ Influencers<br>✔ Listings</p>
+        </div>
+
+        <div class="roadmap-card">
+            <span>Phase 3</span>
+            <h3>Expansion</h3>
+            <p>✔ Utilities<br>✔ Partnerships<br>✔ Ecosystem</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <h3>MIMO TOKEN</h3>
+    <p>Community-driven meme token on BNB Smart Chain</p>
+    <span>© 2026 MIMO Token</span>
+</footer>
+
+<!-- ================= COUNTER SCRIPT ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const counters = document.querySelectorAll(".counter");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                const target = +counter.dataset.target;
+                let current = 0;
+                const step = target / 200;
+
+                function update() {
+                    current += step;
+                    if (current < target) {
+                        counter.innerText = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                }
+
+                update();
+                observer.unobserve(counter);
+            }
+        });
+    }, { threshold: 0.6 });
+
+    counters.forEach(c => observer.observe(c));
+});
+</script>
+
+</body>
+</html>

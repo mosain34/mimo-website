@@ -1,0 +1,135 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    color: #fff;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+}
+
+.logo {
+    color: gold;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.navbar nav a {
+    margin-left: 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar nav a:hover {
+    color: gold;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: url("../images/hero.png") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding-top: 80px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9));
+}
+
+.fire-layer {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 100%, rgba(255,140,0,0.35), transparent 60%);
+    animation: fireMove 6s infinite alternate;
+}
+
+@keyframes fireMove {
+    from { background-position: 50% 100%; }
+    to { background-position: 50% 70%; }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 64px;
+    color: gold;
+    text-shadow: 0 0 20px orange;
+}
+
+.hero p {
+    margin: 15px 0 30px;
+}
+
+.hero-buttons a {
+    margin: 6px;
+    padding: 12px 22px;
+    background: gold;
+    color: #000;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+.contract, .tokenomics, .roadmap {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.token-grid, .roadmap-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.token-card, .roadmap-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+/* COUNTER */
+.counter {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+}
+
+/* FOOTER */
+.footer {
+    padding: 40px;
+    text-align: center;
+    background: #020202;
+}
